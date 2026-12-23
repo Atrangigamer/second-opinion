@@ -1,7 +1,7 @@
 # Runs the change lane from a clean copy of the published main branch.
 # Usage: powershell -ExecutionPolicy Bypass -File scripts\run-lane.ps1 -Tirion C:\path\to\tirion.exe
 # It works only in this folder. It never opens the folder of a running shift.
-param([Parameter(Mandatory = $true)][string]$Tirion, [string]$Model = "qwen2.5-coder:7b", [int]$WaitMinutes = 30)
+param([Parameter(Mandatory = $true)][string]$Tirion, [string]$Model = "qwen2.5-coder:7b", [int]$WaitMinutes = 30, [int]$Changes = 1)
 
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $Root
@@ -39,7 +39,11 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 
 New-Item -ItemType Directory -Force -Path runs | Out-Null
 $Console = "runs\lane-console-" + (Get-Date -Format "yyyy-MM-dd-HHmmss") + ".txt"
-& node scripts/change.js 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath $Console
-$Code = $LASTEXITCODE
+$Code = 0
+for ($i = 1; $i -le $Changes -and $Code -eq 0; $i++) {
+  Write-Host "Change $i of $Changes"
+  & node scripts/change.js 2>&1 | ForEach-Object { "$_" } | Tee-Object -Append -FilePath $Console
+  $Code = $LASTEXITCODE
+}
 Write-Host "Full output: $Root\$Console"
 exit $Code

@@ -7,9 +7,15 @@
       "assertPositive",
       "anionGap",
       "assertSex",
-      "idealBodyWeightDevine"
+      "idealBodyWeightDevine",
+      "bsaMosteller"
     ],
-    "line": 22
+    "line": 22,
+    "lines": {
+      "anionGap": "https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/electrolytes.js#L22",
+      "idealBodyWeightDevine": "https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/anthropometric.js#L70",
+      "surfaceArea": "https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/anthropometric.js#L57"
+    }
   },
   {
     "repo": "Rodrygosl/clinical-calculators-br",
@@ -19,9 +25,15 @@
       "requirePositive",
       "anionGap",
       "normalizeSex",
-      "idealBodyWeightDevine"
+      "idealBodyWeightDevine",
+      "bodySurfaceAreaMosteller"
     ],
-    "line": 172
+    "line": 172,
+    "lines": {
+      "anionGap": "https://github.com/Rodrygosl/clinical-calculators-br/blob/81c9670d78172b57fc56003a0708c93ed5878f76/src/index.js#L172",
+      "idealBodyWeightDevine": "https://github.com/Rodrygosl/clinical-calculators-br/blob/81c9670d78172b57fc56003a0708c93ed5878f76/src/index.js#L221",
+      "surfaceArea": "https://github.com/Rodrygosl/clinical-calculators-br/blob/81c9670d78172b57fc56003a0708c93ed5878f76/src/index.js#L88"
+    }
   },
   {
     "repo": "usmlex/usmle-clinical-reference",
@@ -29,6 +41,9 @@
     "names": [
       "computeAnionGap"
     ],
-    "line": 56
+    "line": 56,
+    "lines": {
+      "anionGap": "https://github.com/usmlex/usmle-clinical-reference/blob/f6fad8428178fbfc38fe847511dee9e2fa067ba5/src/calculators.mjs#L56"
+    }
   }
 ]

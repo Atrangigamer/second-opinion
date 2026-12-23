@@ -1,0 +1,6 @@
+{
+  "id": "short-commit",
+  "file": "short-commit.js",
+  "name": "shortCommit",
+  "spec": "shortCommit(commit) shortens a Git commit id for a report. Return its first 7 characters in lower case. If commit is not a string, or does not match the regular expression /^[0-9a-f]{40}$/i, throw new RangeError('commit must be 40 hexadecimal characters')."
+}

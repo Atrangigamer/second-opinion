@@ -71,7 +71,7 @@ export function createTools(config, log) {
     }),
     step("push_branch", "Commit Tirion's module to its own branch and push it.", { runId: text, base: text, written: output }, async ({ runId, base, written: { item, source } }, { signal }) => {
       const branch = `tirion/${item.id}-${runId.slice(5, 19)}`;
-      const commit = await landModule(repo, { root: config.root, base, branch, item, source, check: lane.check ?? projectCheck, signal });
+      const commit = await landModule(repo, { root: config.root, base, branch, item, source, check: lane.check ?? projectCheck, signal, say });
       say("PUSHED", `${branch} at ${commit}`);
       return { branch, commit };
     }),
@@ -94,7 +94,7 @@ export function createWorkflow(model) {
     agentStep("plan", planner, { input: "Choose the smallest item. Answer with its id only.\n{{input.work}}", retry, timeoutMs: 180_000 }),
     toolStep("write", "write_with_tirion", { timeoutMs: 480_000, arguments: { runId: "{{input.runId}}", work: "{{input.work}}", choice: at("plan") } }),
     agentStep("advise", reviewer, { input: `Review this module. It already passed its tests. Your comment is advice for a person.\nList:\n{{input.work}}\nResult:\n${written}`, retry, timeoutMs: 180_000 }),
-    toolStep("push", "push_branch", { timeoutMs: 600_000, arguments: { runId: "{{input.runId}}", base: "{{nodes.gate.content.base}}", written } }),
+    toolStep("push", "push_branch", { timeoutMs: 1_800_000, arguments: { runId: "{{input.runId}}", base: "{{nodes.gate.content.base}}", written } }),
     toolStep("merge", "merge_when_green", { timeoutMs: 2_400_000, arguments: { runId: "{{input.runId}}", base: "{{nodes.gate.content.base}}", written, landed: at("push"), review: at("advise") } }),
     outputStep("final", { inputFrom: "nodes.merge.content.result" })
   ] }).workflow;

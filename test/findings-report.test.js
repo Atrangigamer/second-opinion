@@ -19,6 +19,7 @@ test("the morning report separates new findings from old ones and checks the for
   assert.match(first, /^- New this run: 2\. Seen before: 0\.$/m);
   assert.match(first, /^- anion gap, potassium included: 1 of 2 implementations differ from the published formula\. Needs review\.$/m);
   assert.match(first, /^- ideal body weight, below 60 inches: the published formula gives no value here.* Needs a clinician\.$/m);
+  assert.match(first, /^- body surface area, Mosteller: 2 implementations agree on all 4 cases\.$/m);
   const second = await save("r1", 1);
   assert.match(second, /^- New this run: 0\. Seen before: 2\.$/m);
   assert.equal(await save("r1", 1), second); // a repeat after a crash writes the same report

@@ -1,8 +1,9 @@
 import { proof } from "./proof.js";
 import { validateQueue } from "./review.js";
 import { recordFindings } from "./ledger.js";
-import { compareWithReference, expectedAnionGap, expectedIdealWeight } from "./reference.js";
-import { POTASSIUM_INCLUDED } from "./pinned.js";
+import { compareWithReference } from "./reference.js";
+import { SURFACE_AREA } from "./pinned.js";
+import { explain } from "./explain.js";
 import { agentStep, defineWorkflow, inputStep, outputStep, toolStep } from "@future-agi/omega-core";
 import { tool } from "@future-agi/omega-sdk";
 import { join } from "node:path";
@@ -25,28 +26,28 @@ function referenceLine(finding, expected) {
     : `- ${finding.quantity}: ${differs.length} of ${matches.length + differs.length} implementations differ from the published formula. Needs review.`;
 }
 
-export function referenceLines({ pinned, weight }) {
-  const gap = finding => pinned.rows.find(row => "K-" + row.inputs.potassium === finding.worst.caseId).inputs;
-  const body = finding => weight.rows.find(({ inputs }) => inputs.sex + "-" + inputs.heightCm === finding.worst.caseId).inputs;
-  return [
-    ...pinned.findings.map(finding => referenceLine(finding, expectedAnionGap(gap(finding), finding.quantity === POTASSIUM_INCLUDED))),
-    ...weight.findings.map(finding => referenceLine(finding, expectedIdealWeight(body(finding))))
-  ];
+export const referenceLines = packet => explain(packet).map(({ finding, expected }) => referenceLine(finding, expected));
+
+// Agreement is reported too, so a quiet comparison is not mistaken for one that never ran.
+function agreementLine({ area }) {
+  if (!area.rows.length || area.findings.length) return [];
+  return [`- ${SURFACE_AREA}: 2 implementations agree on all ${area.rows.length} cases.`];
 }
 
 function save(config, { runId, packet, digest, verification }) {
   const base = join(config.outputDir, runId);
-  const a = { ...packet, weight: packet.weight ?? { rows: [], findings: [] } }; // absent in runs saved by older versions
+  const none = { rows: [], findings: [] };
+  const a = { ...packet, weight: packet.weight ?? none, area: packet.area ?? none }; // absent in runs saved by older versions
   writeJson(base + ".json", a);
   const queue = validateQueue(a, digest);
   const { fresh, known } = recordFindings(config.findingsFile ?? join(config.stateDir, "findings.json"),
-    [...a.pinned.findings, ...a.weight.findings], runId);
+    explain(a).map(({ finding }) => finding), runId);
   const report = [
     "# Second Opinion | Morning report", "", "Synthetic software tests only. No medical use. All findings require human review.", "",
     "## Verified by code", "",
     "- Run " + runId + " · seed " + a.seed + " · " + a.cases.length + " synthetic cases.",
-    "- Pinned source disputes: " + (a.pinned.findings.length + a.weight.findings.length) + ". See vendor/sources.json. No clinical verdict.",
-    `- New this run: ${fresh.length}. Seen before: ${known.length}.`, ...referenceLines(a),
+    "- Pinned source disputes: " + (fresh.length + known.length) + ". See vendor/sources.json. No clinical verdict.",
+    `- New this run: ${fresh.length}. Seen before: ${known.length}.`, ...referenceLines(a), ...agreementLine(a),
     "- Clean control failures: " + (a.clean.disagreements.length + a.clean.violations.length),
     "- Mixed implementations: " + a.normal.disagreements.length + " disagreement group(s), " + a.normal.violations.length + " property violations.",
     "- Conversion loops outside tolerance: " + a.loops.length,

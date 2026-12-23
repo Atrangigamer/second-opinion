@@ -1,0 +1,6 @@
+{
+  "id": "clock-time",
+  "file": "clock-time.js",
+  "name": "clockTime",
+  "spec": "clockTime(stamp) takes a UTC time such as '2026-12-23T16:08:46.874Z' and returns the hour and minute as '16:08 UTC'. Use characters 11 to 16 of the string with slice(11, 16). If stamp is not a string, or does not match the regular expression /^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d/, or does not end with 'Z', throw new RangeError('stamp must be a UTC time')."
+}
