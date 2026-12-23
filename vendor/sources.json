@@ -5,7 +5,9 @@
     "names": [
       "round",
       "assertPositive",
-      "anionGap"
+      "anionGap",
+      "assertSex",
+      "idealBodyWeightDevine"
     ],
     "line": 22
   },
@@ -15,7 +17,9 @@
     "names": [
       "requireFinite",
       "requirePositive",
-      "anionGap"
+      "anionGap",
+      "normalizeSex",
+      "idealBodyWeightDevine"
     ],
     "line": 172
   },

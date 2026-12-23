@@ -1,4 +1,4 @@
-import { probe } from "./pinned.js";
+import { probe, probeWeight } from "./pinned.js";
 import { north, south, seeded, conversions } from "../fixtures/calculators.js";
 import { checkUnitGraph } from "./unit-graph.js";
 import { findDisagreements } from "./agreement-graph.js";
@@ -26,12 +26,13 @@ export function audit(seed = 0, includePinned = true) {
   const shared = compare({ alpha: broken(north), beta: broken(south), gamma: broken(north) }, cases);
   const clean = compare({ north, south }, cases);
   const loops = checkUnitGraph(conversions);
-  return { seed, cases, normal, shared, clean, loops, pinned: includePinned ? probe(seed) : undefined };
+  return { seed, cases, normal, shared, clean, loops, pinned: includePinned ? probe(seed) : undefined,
+    weight: includePinned ? probeWeight(seed) : undefined };
 }
 
 export function summarize(a) {
   return JSON.stringify({
-    sourceDisputes: a.pinned?.findings, synthetic: true, seed: a.seed, cases: a.cases.length,
+    sourceDisputes: a.pinned?.findings, undefinedRange: a.weight?.findings.map(f => f.quantity), synthetic: true, seed: a.seed, cases: a.cases.length,
     controlFailures: a.clean.violations.length + a.clean.disagreements.length,
     mixed: a.normal.disagreements, brokenProperties: [...new Set(a.normal.violations.map(v => v.relation))],
     conversionLoops: a.loops.map(l => ({ ratio: Math.round(l.ratio), sources: l.edges.map(e => e.source) })),

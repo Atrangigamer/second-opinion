@@ -20,3 +20,19 @@ export function anionGap({ sodium, chloride, bicarbonate, potassium, includePota
     : sodium - (chloride + bicarbonate);
   return { gap: round(gap, 1), reference: [3, 11] };
 }
+
+// https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/anthropometric.js#L70
+function assertSex(sex) {
+  if (sex !== 'male' && sex !== 'female') {
+    throw new TypeError(`sex must be 'male' or 'female', got ${JSON.stringify(sex)}`);
+  }
+}
+
+export function idealBodyWeightDevine(heightCm, sex) {
+  assertPositive(heightCm, 'heightCm');
+  assertSex(sex);
+  const inches = heightCm / 2.54;
+  const overFiveFeet = Math.max(inches - 60, 0);
+  const base = sex === 'male' ? 50 : 45.5;
+  return round(base + 2.3 * overFiveFeet, 1);
+}
