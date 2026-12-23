@@ -1,0 +1,6 @@
+{
+  "id": "agreement-label",
+  "file": "agreement-label.js",
+  "name": "agreementLabel",
+  "spec": "agreementLabel(agree, total) says how many libraries gave the same answer. If agree is equal to total return for example 'all 3 agree'. If agree is 0 return for example 'none of 3 agree'. Otherwise return for example '1 of 3 agree'. If agree or total is not a whole number, or agree is below 0, or total is below 1, or agree is greater than total, throw new RangeError('agree must be between 0 and total')."
+}

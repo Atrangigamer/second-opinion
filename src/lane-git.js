@@ -30,15 +30,21 @@ export function baseCommit(repo) {
   return base;
 }
 
+/** The lines of a failed check that say what went wrong. */
+export function failureLines({ stdout = "", stderr = "", message = "" }) {
+  const lines = `${stdout}\n${stderr}`.split(/\r?\n/).filter((line) => /✖|not ok|\berror\b|Error:/i.test(line));
+  return (lines.slice(0, 12).join("\n") || message).slice(0, 1200);
+}
+
 /** The same two commands as `npm run check`, started without a shell. */
 export async function projectCheck(root, signal) {
   const run = promisify(execFile);
-  const options = { cwd: root, signal, windowsHide: true, timeout: 240_000, maxBuffer: 10_000_000 };
+  const options = { cwd: root, signal, windowsHide: true, timeout: 900_000, maxBuffer: 10_000_000 };
   await run(process.execPath, [join("node_modules", "eslint", "bin", "eslint.js"), ".", "--max-warnings", "0"], options);
   await run(process.execPath, [join("scripts", "coverage.js")], options);
 }
 
-async function commitModule(repo, { root, base, branch, item, source, check, signal }) {
+async function commitModule(repo, { root, base, branch, item, source, check, signal, say }) {
   const files = { module: `src/${item.file}`, test: `test/${item.id}.test.js`, waiting: `backlog/${item.id}.test.js` };
   const ours = Object.values(files);
   if (repo.changed().some((file) => !ours.includes(file))) hold("the working folder has unrelated changes");
@@ -55,6 +61,7 @@ async function commitModule(repo, { root, base, branch, item, source, check, sig
     if (signal?.aborted) throw error;
     for (const file of [files.module, files.test]) rmSync(join(root, file), { force: true });
     repo.git("checkout", "--quiet", "HEAD", "--", files.waiting);
+    say("CHECK", failureLines(error));
     hold("npm run check failed with Tirion's module in place");
   }
   repo.git("add", "--all", "--", ...ours);

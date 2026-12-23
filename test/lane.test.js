@@ -29,7 +29,7 @@ const green = REQUIRED.map((name) => ({ name, status: "completed", conclusion: "
 async function setup(t, lane = {}) {
   const dir = realpathSync.native(mkdtempSync(join(tmpdir(), "lane-")));
   const model = await startFakeOllama(() => "findings-label");
-  t.after(() => { model.close(); rmSync(dir, { recursive: true, force: true }); });
+  t.after(() => { model.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); });
   const root = join(dir, "copy");
   const origin = join(dir, "origin.git");
   const git = (...args) => execFileSync(gitExecutable, ["-c", "user.name=t", "-c", "user.email=t@localhost", ...args], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
@@ -39,6 +39,7 @@ async function setup(t, lane = {}) {
   writeFileSync(join(root, "backlog", "findings-label.test.js"), ITEM_TEST);
   git("init", "--quiet", "--initial-branch=main");
   git("init", "--quiet", "--bare", "--initial-branch=main", origin);
+  git("config", "core.autocrlf", "false"); // Windows Git would otherwise rewrite line endings
   git("remote", "add", "origin", origin);
   git("add", "--all");
   git("commit", "--quiet", "-m", "start");
@@ -126,9 +127,10 @@ test("dangerous modules are refused before they run", async (t) => {
 });
 
 test("a module that breaks the project is not committed", async (t) => {
-  const lane = await setup(t, { check: async () => { throw new Error("tests failed"); } });
+  const lane = await setup(t, { check: async () => { throw Object.assign(new Error("tests failed"), { stdout: "ok 1\n✖ a broken test\n" }); } });
   assert.equal((await lane.run()).status, "failed");
   assert.match(lane.log(), /npm run check failed/);
+  assert.match(lane.log(), /CHECK +✖ a broken test/);
   assert.equal(branches(lane).length, 0);
   assert.equal(lane.git("status", "--porcelain"), "");
   lane.config.lane.check = async () => {};

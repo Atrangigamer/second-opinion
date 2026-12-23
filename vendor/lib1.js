@@ -46,3 +46,12 @@ export function idealBodyWeightDevine({ heightCm, sex }) {
   const inchesOverFiveFeet = heightCm / 2.54 - 60;
   return (s === "female" ? 45.5 : 50) + 2.3 * inchesOverFiveFeet;
 }
+
+export function bodySurfaceAreaMosteller(weightKg, heightCm) {
+  requirePositive("weightKg", weightKg);
+  requirePositive("heightCm", heightCm);
+  if (heightCm < 30 || heightCm > 300) {
+    throw new RangeError(`heightCm looks implausible, received: ${heightCm}`);
+  }
+  return Math.sqrt((heightCm * weightKg) / 3600);
+}

@@ -1,4 +1,4 @@
-import { probe, probeWeight } from "./pinned.js";
+import { probe, probeArea, probeWeight } from "./pinned.js";
 import { north, south, seeded, conversions } from "../fixtures/calculators.js";
 import { checkUnitGraph } from "./unit-graph.js";
 import { findDisagreements } from "./agreement-graph.js";
@@ -27,7 +27,7 @@ export function audit(seed = 0, includePinned = true) {
   const clean = compare({ north, south }, cases);
   const loops = checkUnitGraph(conversions);
   return { seed, cases, normal, shared, clean, loops, pinned: includePinned ? probe(seed) : undefined,
-    weight: includePinned ? probeWeight(seed) : undefined };
+    weight: includePinned ? probeWeight(seed) : undefined, area: includePinned ? probeArea(seed) : undefined };
 }
 
 export function summarize(a) {

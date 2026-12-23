@@ -19,6 +19,7 @@
     "shift": "node scripts/shift.js",
     "kill-test": "node --test test/recovery.test.js",
     "report": "node scripts/report.js",
+    "issue-draft": "node scripts/issue-draft.js",
     "morning": "node scripts/morning.js",
     "interrupt": "node scripts/interrupt.js",
     "verified": "node src/index.js verified",

@@ -31,6 +31,12 @@ export function expectedIdealWeight({ heightCm, sex }) {
   return base + 2.3 * (inches - 60);
 }
 
+/** Mosteller, in square metres. https://pubmed.ncbi.nlm.nih.gov/3657876/ and https://pmc.ncbi.nlm.nih.gov/articles/PMC8356100 */
+export function expectedSurfaceArea({ weightKg, heightCm }) {
+  requireNumbers([weightKg, heightCm]);
+  return Math.sqrt(weightKg * heightCm / 3600);
+}
+
 /** Says which answers differ from one published formula. A person decides what that means. */
 export function compareWithReference({ worst }, expected, tolerance = 0.005) {
   if (!Number.isFinite(expected)) return { matches: [], differs: [], status: "no-reference" };

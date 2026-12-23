@@ -23,7 +23,7 @@ Skip the pull if installed. Start Ollama if needed. The demo and automated tests
 ## Workflow
 1. Examine synthetic cases against the kit's three fixtures. Construct a spanning forest of conversion factors, compare alternate paths, then group implementations by pairwise agreement on overlapping cases. A strict majority must be an isolated complete group. Unknown comparisons never vote. Check totals and unit invariance independently.
 2. Replay pinned calculator functions from three MIT-licensed libraries, listed in vendor/sources.json. The worker has a five-second timeout, empty environment and Node permission restrictions. Only selected functions run, never downloaded package installers. This is not isolation for arbitrary code. Keep the variants separate. Both optional branches disagree at all three test values. The third library only participates in the common path.
-   Two real comparisons run each round: anion gap in three libraries, and ideal body weight in two. Seeds vary the inputs and repeat every 140. The ideal-weight result appears in the report only, not in the regression queue.
+   Three real comparisons run each round: anion gap in three libraries, ideal body weight in two and body surface area in two. The surface-area functions agree with each other and with the published formula in the tests. Seeds vary the inputs and repeat every 140. The ideal-weight result appears in the report only, not in the regression queue.
    Every finding is remembered in findings.json (a shift and a normal run each keep their own), so the report separates what is new from what was seen before. Each finding is also compared with the published formula in src/reference.js. Where the formula gives no value, the report says so and names nobody.
 3. The agents hand work to each other in a fixed order: examine (code), draft (analyst), review (reviewer), revise (analyst), save (code). Both agents use the same local model and have no tools. The analyst's last answer is only an order for four fixed check IDs. If any ID is missing, invented or repeated, code refuses the order and keeps its own. Model text is never run as code.
 4. If the process is killed, run the same command again. Omega saves progress to disk after every step, so finished steps are skipped and the interrupted step runs again. In an ordinary run this is safe, because the tools only compute or replace local files. Do not change the workflow or model before resuming. `npm run fresh` discards unfinished progress. A power cut may still lose work.
@@ -32,6 +32,7 @@ Skip the pull if installed. Start Ollama if needed. The demo and automated tests
 - npm run kill-test interrupts each model stage using test HTTP responses. npm run interrupt actually kills a child during review and resumes with live Ollama in a separate state folder. Check runs/ for UTC START, FINISH, SAVED, RETRY, FAIL, RESUME and DONE records. A second final checkpoint event can occur.
 - npm run tick checks the latest due daily slot in local time. Invoke periodically from Task Scheduler or cron. No system schedule was installed. The first invocation runs immediately.
 - npm run shift -- 6.25 5 runs successive seeded rounds with a five-minute pause between completions for a 6.25 hour window. Repeat the command to resume an unfinished shift without extending its deadline. See state/overnight and runs/shift-*.log. The last in-flight round may finish after the window. Sleep time is visible in the log. Seeded rounds revisit the same code with varied inputs. No claim that this demonstrates six hours of unique work.
+- npm run issue-draft -- 0 writes a neutral issue text for each finding, with inputs, answers, the published formula and links to the exact code. You decide whether to send it.
 - npm run morning -- . writes one plain HTML page for the latest shift: what needs a person, what repeated, each stop, and the longest stretch without one. It says when a shift is unfinished.
 - npm run demo -- 0 runs seed zero with the current code. The checked-in reports came from an earlier version. TASK=notes enables the original sample chore. Give that mode its own state directory.
 - Local checks run ESLint with SonarJS and Node coverage. The GitHub workflow runs the test suite. SonarQube Cloud analysis is separate. No credentials are bundled.
@@ -41,7 +42,7 @@ Adapted from user-provided omega-agent-team and second-opinion-kit, including MI
 
 Tirion 0.6.0.998 with a local Ollama model drafted test/rounding.test.js, test/flag.test.js, src/handoff.js, a string comparator and the retry helper in src/recover.js. The drafts were reviewed before use.
 
-AI tools used besides Tirion: Codex (main coding tool) and Claude (starter kit, findings ledger, formula checks, ideal-weight comparison, morning page, change lane and demo video).
+AI tools used besides Tirion: Codex (main coding tool) and Claude (starter kit, findings ledger, formula checks, ideal-weight and surface-area comparisons, issue drafts, morning page, change lane and demo video).
 
 The shift command appends progress to HANDOFF.md. While a shift is active, leave the checkout and its local state in place.
 

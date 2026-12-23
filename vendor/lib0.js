@@ -36,3 +36,10 @@ export function idealBodyWeightDevine(heightCm, sex) {
   const base = sex === 'male' ? 50 : 45.5;
   return round(base + 2.3 * overFiveFeet, 1);
 }
+
+// https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/anthropometric.js#L57
+export function bsaMosteller(weightKg, heightCm) {
+  assertPositive(weightKg, 'weightKg');
+  assertPositive(heightCm, 'heightCm');
+  return round(Math.sqrt((heightCm * weightKg) / 3600), 2);
+}

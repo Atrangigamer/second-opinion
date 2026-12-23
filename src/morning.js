@@ -1,6 +1,7 @@
 // One plain page for a whole shift. It reports what the log and round files show, and nothing more.
 import { fingerprint } from "./fingerprint.js";
 import { referenceLines } from "./crew.js";
+import { explain } from "./explain.js";
 
 const LINE = /^(\S+Z) +([A-Z]+)\b(.*)$/;
 const MARKS = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -33,11 +34,11 @@ export function readShift(text) {
 /** Groups the same finding across rounds. `rounds` must be in order. */
 export function groupFindings(rounds) {
   const seen = new Map();
-  for (const { pinned, weight = { rows: [], findings: [] }, round } of rounds) {
-    const lines = referenceLines({ pinned, weight });
-    for (const [i, finding] of [...pinned.findings, ...weight.findings].entries()) {
+  for (const packet of rounds) {
+    const lines = referenceLines(packet);
+    for (const [i, { finding }] of explain(packet).entries()) {
       const key = fingerprint(finding);
-      const entry = seen.get(key) ?? { line: lines[i][2].toUpperCase() + lines[i].slice(3), first: round, count: 0 };
+      const entry = seen.get(key) ?? { line: lines[i][2].toUpperCase() + lines[i].slice(3), first: packet.round, count: 0 };
       seen.set(key, { ...entry, count: entry.count + 1 });
     }
   }
@@ -69,10 +70,12 @@ function statusLines(shift) {
 function notes(shift, rounds) {
   const failed = failures(rounds);
   const old = rounds.filter(({ weight }) => !weight).length;
+  const noArea = rounds.filter(({ weight, area }) => weight && !area).length;
   return [
     failed ? `Self-check failed ${plural(failed, "time")}. Do not trust these findings yet.` : `Self-check: no failures in ${plural(rounds.length, "round")} read.`,
     ...(rounds.length < shift.saved.length ? [`Round data is missing for ${plural(shift.saved.length - rounds.length, "report")}.`] : []),
     ...(old ? [`${plural(old, "round")} came from a version without the ideal-weight comparison, so it was not checked there.`] : []),
+    ...(noArea ? [`${plural(noArea, "round")} came from a version without the surface-area comparison, so it was not checked there.`] : []),
     ...(shift.unread ? [`${plural(shift.unread, "log line")} could not be read.`] : [])
   ];
 }
