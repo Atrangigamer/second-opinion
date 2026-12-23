@@ -19,7 +19,8 @@
     "shift": "node scripts/shift.js",
     "kill-test": "node --test test/recovery.test.js",
     "report": "node scripts/report.js",
-    "interrupt": "node scripts/interrupt.js"
+    "interrupt": "node scripts/interrupt.js",
+    "verified": "node src/index.js verified"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",

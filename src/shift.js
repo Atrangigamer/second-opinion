@@ -1,3 +1,4 @@
+import { recoverRound } from "./recover.js";
 import { recordShift } from "./handoff.js";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -14,12 +15,13 @@ function startShift(hours, interval, now) {
     gap: interval * 60000, next: now, round: 0, done: false };
 }
 
-async function runRound(config, s, folder, work, log) {
+async function runRound(config, s, folder, work, log, timing) {
   const id = s.id + "-r" + s.round;
   const dest = join(config.outputDir, id + ".md");
   log.write("ROUND", id);
   if (!existsSync(dest)) {
-    const result = await work({ ...config, audit: true, runId: id, seed: s.round, stateDir: join(folder, id) });
+    const run = () => work({ ...config, audit: true, runId: id, seed: s.round, stateDir: join(folder, id) });
+    const result = await recoverRound({run, log, deadline:s.end, ...timing});
     if (result.status !== "succeeded") throw new Error("Shift interrupted. Resume with npm run shift");
   } else log.write("RECOVER", "report already committed");
 }
@@ -42,7 +44,7 @@ export async function shift(config, { hours, interval, now = Date.now, pause = s
         await pause(Math.min(s.next, s.end) - now());
         continue;
       }
-      await runRound(config, s, folder, work, log);
+      await runRound(config, s, folder, work, log, {now, pause});
       s.round++;
       s.next = now() + s.gap;
       writeJson(file, s);
@@ -62,5 +64,6 @@ export async function shift(config, { hours, interval, now = Date.now, pause = s
     release();
   }
 }
+
 
 

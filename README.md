@@ -40,3 +40,11 @@ The shift command appends progress to HANDOFF.md. Tirion drafted src/handoff.js 
 
 ## Analysis and reproducibility
 [SonarQube Cloud](https://sonarcloud.io/project/overview?id=Atrangigamer_second-opinion) tracks the public main branch automatically. GitHub Actions runs the test suite and measures local coverage separately. One standalone example is checked in. All completed sample runs retain their raw JSON, Markdown and logs. To regenerate a specific HTML sample, set OUTPUT_DIR and RUNS_DIR to evidence and run npm run report -- followed by the JSON filename. Use a filename from the selected directory, without path components.
+
+## Optional Omega → SonarQube Cloud → Tirion review
+
+Use a clean Git clone of this repository on a revision analyzed by SonarQube Cloud. Set TIRION_BIN to the absolute path of your trusted Tirion CLI. For a local model set TIRION_BUILD_PROVIDER_PROFILE to ollama and TIRION_BUILD_BASE_MODEL to qwen2.5-coder:7b. Run npm run verified from the repository root. Use a separate STATE_DIR if another job is unfinished.
+
+The Omega verify step reads the latest default-branch Sonar analysis, requires a clean checkout matching its revision and checks the gate by analysis ID. Git must be installed at C:/Program Files/Git/cmd/git.exe on Windows or /usr/bin/git on Unix. For a pinned dispute it passes only synthetic comparison rows to Tirion in a temporary directory. Tirion orders four permitted regression assertions. The worker checks the entire set against every observed row and verifies the same base gate again. The Markdown report contains either a constrained draft for human review or a hold reason. This checks the base revision. A candidate change would require its own analysis. No generated text is executed or merged. A completed workflow can contain a HOLD.
+
+In this version, failed shift rounds retry from the saved checkpoint after 15, 30 and 60 seconds if the original deadline permits. Busy locks and thrown errors are not retried. Never modify a running checkout to install this update. The ordinary shift stays local and does not require Tirion or Sonar credentials.

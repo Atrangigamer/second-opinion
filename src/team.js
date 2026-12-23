@@ -35,7 +35,7 @@ async function runLocked(config, { fresh, echo }) {
 
   const model = createModel(config);
   const runner = createRunner(config, model, log);
-  const workflow = (config.audit ? auditCrew : notes).createWorkflow(model.id);
+  const workflow = (config.audit ? auditCrew : notes).createWorkflow(model.id, config.verified);
   log.write(checkpoint ? "RESUME" : "RUN", checkpoint ? `finished before: ${checkpoint.completedNodeIds.join(", ")}` : `${input.work.length} work item(s)`);
   const result = checkpoint ? await runner.resume(workflow, { input }, { checkpoint }) : await runner.run(workflow, { input });
 
@@ -58,5 +58,6 @@ export async function runTeam(config, { fresh = false, echo = console.log } = {}
     release();
   }
 }
+
 
 

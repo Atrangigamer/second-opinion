@@ -1,3 +1,4 @@
+import { proof } from "./proof.js";
 import { validateQueue } from "./review.js";
 import { agentStep, defineWorkflow, inputStep, outputStep, toolStep } from "@future-agi/omega-core";
 import { tool } from "@future-agi/omega-sdk";
@@ -14,7 +15,7 @@ export function createAgents(model) {
   ];
 }
 
-function save(config, { runId, packet, digest }) {
+function save(config, { runId, packet, digest, verification }) {
   const base = join(config.outputDir, runId);
   const a = packet;
   writeJson(base + ".json", a);
@@ -31,13 +32,13 @@ function save(config, { runId, packet, digest }) {
     "- Replay with npm run demo -- " + a.seed + ". Full witnesses in sibling JSON.", "",
     "## Regression queue", "", queue.status, "", ...queue.tasks.map(task => "- " + task), "",
 
-    "No automatic fix or merge. SonarQube Cloud gate unverified."
+    verification || "SonarQube Cloud gate unverified.", "", "No automatic fix or merge."
   ];
   writeFileAtomic(base + ".md", report.join("\n") + "\n");
   return { output: runId + ".md" };
 }
 
-const fields = { runId: { type: "string" }, packet: { type: "object" }, digest: { type: "string" }, review: { type: "string" } };
+const fields = { verification: { type:"string" }, runId: { type: "string" }, packet: { type: "object" }, digest: { type: "string" }, review: { type: "string" } };
 export const createTools = config => [
   tool({ name: "examine", description: "Run controlled calculator differential tests.",
     inputSchema: { type: "object", properties: { seed: { type: "integer" } }, required: ["seed"] },
@@ -45,12 +46,15 @@ export const createTools = config => [
       const packet = audit(seed);
       return { packet, summary: summarize(packet) };
     } }),
+  tool({ name: "verify_candidate", description: "Check SonarQube and request a constrained test body from Tirion.",
+    inputSchema: { type:"object", properties:{packet:{type:"object"}},required:["packet"] },
+    execute: async ({packet},context) => ({verification:await proof(packet,{signal:context.signal})}) }),
   tool({ name: "publish_local", description: "Write one report and its evidence locally.",
     inputSchema: { type: "object", properties: fields, required: Object.keys(fields) },
     execute: input => save(config, input) })
 ];
 
-export function createWorkflow(model) {
+export function createWorkflow(model, verified = false) {
   const [analyst, reviewer] = createAgents(model);
   const evidence = "\nEvidence: {{nodes.examine.content.summary}}";
   const draft = "\nDraft: {{nodes.draft.content}}";
@@ -60,9 +64,11 @@ export function createWorkflow(model) {
     agentStep("draft", analyst, { input: "Summarise the software defects as regression checks." + evidence, retry, timeoutMs: 180000 }),
     agentStep("review", reviewer, { input: "Check the regression draft." + evidence + draft, retry, timeoutMs: 180000 }),
     agentStep("revise", analyst, { input: "Correct the draft. Prioritize the supported checks after review. Answer ONLY with the four IDs in order separated by spaces. FLAG = pinned dispute, UNITS = shared lb fault, TOTAL = fixture sum, LOOP = conversion inconsistency. No prose." + evidence + draft + "\nCritique: {{nodes.review.content}}", retry, timeoutMs: 180000 }),
-    toolStep("save", "publish_local", { timeoutMs: 10000, arguments: { runId: "{{input.runId}}", packet: "{{nodes.examine.content.packet}}", digest: "{{nodes.revise.content}}", review: "{{nodes.review.content}}" } }),
+    ...(verified ? [toolStep("verify","verify_candidate",{timeoutMs:165000, arguments:{packet:"{{nodes.examine.content.packet}}"}})] : []),
+    toolStep("save", "publish_local", { timeoutMs: 10000, arguments: { verification: verified ? "{{nodes.verify.content.verification}}" : "Cloud check disabled for this run.", runId: "{{input.runId}}", packet: "{{nodes.examine.content.packet}}", digest: "{{nodes.revise.content}}", review: "{{nodes.review.content}}" } }),
     outputStep("final", { inputFrom: "nodes.save.content.output" })
   ] }).workflow;
 }
+
 
 

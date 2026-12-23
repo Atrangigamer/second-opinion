@@ -4,14 +4,15 @@ import { tick } from "./schedule.js";
 import { runTeam } from "./team.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const USAGE = "Usage: node src/index.js run [--fresh] | tick";
+const USAGE = "Usage: node src/index.js run [--fresh] | tick | verified";
 
 async function main([command, ...flags]) {
   const validFlags = flags.length === 0 || (command === "run" && flags.join(" ") === "--fresh");
-  if (!["run", "tick"].includes(command) || !validFlags) throw new Error(USAGE);
+  if (!["run", "tick", "verified"].includes(command) || !validFlags) throw new Error(USAGE);
   loadEnvFile(ROOT);
   const config = readConfig(ROOT);
-  config.audit = process.env.TASK !== "notes";
+  config.verified = command === "verified";
+  config.audit = config.verified || process.env.TASK !== "notes";
   config.seed = Number(process.env.AUDIT_SEED ?? 0);
   const run = () => runTeam(config, { fresh: flags.includes("--fresh") });
   const result = command === "tick" ? await tick(config, run) : await run();
@@ -26,4 +27,5 @@ try {
   console.error(error.message);
   process.exitCode = 1;
 }
+
 
