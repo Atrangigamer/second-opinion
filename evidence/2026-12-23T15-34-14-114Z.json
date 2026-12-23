@@ -1,0 +1,488 @@
+{
+  "seed": 0,
+  "cases": [
+    {
+      "unit": "kg",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 5,
+      "caseId": "kg-0"
+    },
+    {
+      "unit": "lb",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 11.023113109243878,
+      "caseId": "lb-0"
+    },
+    {
+      "unit": "kg",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 10,
+      "caseId": "kg-1"
+    },
+    {
+      "unit": "lb",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 22.046226218487757,
+      "caseId": "lb-1"
+    },
+    {
+      "unit": "kg",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 11,
+      "caseId": "kg-2"
+    },
+    {
+      "unit": "lb",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 24.250848840336534,
+      "caseId": "lb-2"
+    },
+    {
+      "unit": "kg",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 25,
+      "caseId": "kg-3"
+    },
+    {
+      "unit": "lb",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 55.11556554621939,
+      "caseId": "lb-3"
+    },
+    {
+      "unit": "kg",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 2,
+      "caseId": "kg-4"
+    },
+    {
+      "unit": "lb",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 4.409245243697551,
+      "caseId": "lb-4"
+    },
+    {
+      "unit": "kg",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 1,
+      "caseId": "kg-5"
+    },
+    {
+      "unit": "lb",
+      "mgPerKg": 10,
+      "perDay": 4,
+      "maxPerDay": 400,
+      "weight": 2.2046226218487757,
+      "caseId": "lb-5"
+    }
+  ],
+  "normal": {
+    "disagreements": [
+      {
+        "kind": "outlier",
+        "quantity": "fixtureOutput",
+        "majority": [
+          "north",
+          "south"
+        ],
+        "outliers": [
+          "seeded"
+        ],
+        "worst": {
+          "caseId": "lb-3",
+          "values": {
+            "north": 100,
+            "seeded": 551.155655462194,
+            "south": 100
+          }
+        }
+      }
+    ],
+    "violations": [
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "kg-0",
+        "expected": 50,
+        "actual": 110.23113109243879
+      },
+      {
+        "relation": "doses-add-up-to-day",
+        "implementation": "seeded",
+        "caseId": "lb-0",
+        "expected": 400,
+        "actual": 440.92452436975515
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "lb-0",
+        "expected": 50,
+        "actual": 110.23113109243879
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "kg-1",
+        "expected": 100,
+        "actual": 220.46226218487757
+      },
+      {
+        "relation": "doses-add-up-to-day",
+        "implementation": "seeded",
+        "caseId": "lb-1",
+        "expected": 400,
+        "actual": 881.8490487395103
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "lb-1",
+        "expected": 100,
+        "actual": 220.46226218487757
+      },
+      {
+        "relation": "doses-add-up-to-day",
+        "implementation": "seeded",
+        "caseId": "kg-2",
+        "expected": 400,
+        "actual": 440
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "kg-2",
+        "expected": 110,
+        "actual": 242.50848840336533
+      },
+      {
+        "relation": "doses-add-up-to-day",
+        "implementation": "seeded",
+        "caseId": "lb-2",
+        "expected": 400,
+        "actual": 970.0339536134613
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "lb-2",
+        "expected": 110,
+        "actual": 242.50848840336533
+      },
+      {
+        "relation": "doses-add-up-to-day",
+        "implementation": "seeded",
+        "caseId": "kg-3",
+        "expected": 400,
+        "actual": 1000
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "kg-3",
+        "expected": 250,
+        "actual": 551.155655462194
+      },
+      {
+        "relation": "doses-add-up-to-day",
+        "implementation": "seeded",
+        "caseId": "lb-3",
+        "expected": 400,
+        "actual": 2204.622621848776
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "lb-3",
+        "expected": 250,
+        "actual": 551.155655462194
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "kg-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "lb-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "kg-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "seeded",
+        "caseId": "lb-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      }
+    ]
+  },
+  "shared": {
+    "disagreements": [],
+    "violations": [
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "alpha",
+        "caseId": "kg-0",
+        "expected": 50,
+        "actual": 100
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "alpha",
+        "caseId": "lb-0",
+        "expected": 50,
+        "actual": 100
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "alpha",
+        "caseId": "kg-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "alpha",
+        "caseId": "lb-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "alpha",
+        "caseId": "kg-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "alpha",
+        "caseId": "lb-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "beta",
+        "caseId": "kg-0",
+        "expected": 50,
+        "actual": 100
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "beta",
+        "caseId": "lb-0",
+        "expected": 50,
+        "actual": 100
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "beta",
+        "caseId": "kg-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "beta",
+        "caseId": "lb-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "beta",
+        "caseId": "kg-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "beta",
+        "caseId": "lb-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "gamma",
+        "caseId": "kg-0",
+        "expected": 50,
+        "actual": 100
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "gamma",
+        "caseId": "lb-0",
+        "expected": 50,
+        "actual": 100
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "gamma",
+        "caseId": "kg-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "gamma",
+        "caseId": "lb-4",
+        "expected": 20,
+        "actual": 44.09245243697551
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "gamma",
+        "caseId": "kg-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      },
+      {
+        "relation": "unit-does-not-matter",
+        "implementation": "gamma",
+        "caseId": "lb-5",
+        "expected": 10,
+        "actual": 22.046226218487757
+      }
+    ]
+  },
+  "clean": {
+    "disagreements": [],
+    "violations": []
+  },
+  "loops": [
+    {
+      "kind": "unit-loop",
+      "ratio": 999.9999999999998,
+      "edges": [
+        {
+          "from": "kg",
+          "to": "g",
+          "factor": 1000,
+          "source": "north"
+        },
+        {
+          "from": "g",
+          "to": "mcg",
+          "factor": 1000000,
+          "source": "south"
+        },
+        {
+          "from": "kg",
+          "to": "mcg",
+          "factor": 1000000,
+          "source": "seeded"
+        }
+      ]
+    }
+  ],
+  "pinned": {
+    "rows": [
+      {
+        "inputs": {
+          "sodium": 140,
+          "chloride": 100,
+          "bicarbonate": 24,
+          "potassium": 3
+        },
+        "excluded": [
+          16,
+          16,
+          16
+        ],
+        "included": [
+          13,
+          19
+        ]
+      },
+      {
+        "inputs": {
+          "sodium": 140,
+          "chloride": 100,
+          "bicarbonate": 24,
+          "potassium": 4
+        },
+        "excluded": [
+          16,
+          16,
+          16
+        ],
+        "included": [
+          12,
+          20
+        ]
+      },
+      {
+        "inputs": {
+          "sodium": 140,
+          "chloride": 100,
+          "bicarbonate": 24,
+          "potassium": 5
+        },
+        "excluded": [
+          16,
+          16,
+          16
+        ],
+        "included": [
+          11,
+          21
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "kind": "dispute",
+        "quantity": "anion gap, potassium included",
+        "majority": [],
+        "outliers": [],
+        "worst": {
+          "caseId": "K-5",
+          "values": {
+            "clinical-calculators-br": 21,
+            "medcalc-core": 11
+          }
+        }
+      }
+    ],
+    "names": [
+      "medcalc-core",
+      "clinical-calculators-br",
+      "usmle-clinical-reference"
+    ]
+  }
+}

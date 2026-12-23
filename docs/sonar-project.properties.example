@@ -1,0 +1,7 @@
+# Optional manual scan template. Supply organization and project key separately.
+sonar.projectName=Second Opinion
+sonar.sources=src,scripts,vendor/probe.js
+sonar.tests=test,acceptance,fixtures
+sonar.sourceEncoding=UTF-8
+sonar.javascript.lcov.reportPaths=coverage/lcov.info
+sonar.qualitygate.wait=true

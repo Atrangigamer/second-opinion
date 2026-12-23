@@ -1,0 +1,30 @@
+[
+  {
+    "repo": "Dukk11/medcalc-core",
+    "url": "https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/electrolytes.js",
+    "names": [
+      "round",
+      "assertPositive",
+      "anionGap"
+    ],
+    "line": 22
+  },
+  {
+    "repo": "Rodrygosl/clinical-calculators-br",
+    "url": "https://github.com/Rodrygosl/clinical-calculators-br/blob/81c9670d78172b57fc56003a0708c93ed5878f76/src/index.js",
+    "names": [
+      "requireFinite",
+      "requirePositive",
+      "anionGap"
+    ],
+    "line": 172
+  },
+  {
+    "repo": "usmlex/usmle-clinical-reference",
+    "url": "https://github.com/usmlex/usmle-clinical-reference/blob/f6fad8428178fbfc38fe847511dee9e2fa067ba5/src/calculators.mjs",
+    "names": [
+      "computeAnionGap"
+    ],
+    "line": 56
+  }
+]

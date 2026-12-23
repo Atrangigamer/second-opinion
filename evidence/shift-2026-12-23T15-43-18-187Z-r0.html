@@ -1,0 +1,563 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Opinion | Morning report</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#172e3b;font:16px/1.55 system-ui}header{background:#102e3c;color:#fff}
+main,header div{max-width:1040px;margin:auto;padding:26px}header div{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+strong{font-size:21px}small,label{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:1px}header small{color:#9de7d6}
+h1{font:normal clamp(31px,5vw,52px)/1.12 Georgia;letter-spacing:-1px;margin:12px 0 20px}h2{font-size:20px;margin:0 0 10px}
+section,details{padding:22px;background:white;border:1px solid #d6dedf;border-radius:12px;margin:15px 0}p{margin:8px 0 14px}
+a{color:#126391}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px 0}article{border-left:2px solid #dee5e5;padding-left:14px}
+.bar{display:flex;align-items:center;gap:8px;font:600 14px monospace;margin:9px 0}.bar span{height:13px;border-radius:2px}
+em{font-style:normal;font-weight:700;color:#994320}article strong{font-size:34px;display:block}footer{padding:20px 0;color:#475b64}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:14px}section{padding:15px}}</style>
+<header><div><strong>◈ Second Opinion</strong><small>Omega / Morning report / Seed 0</small></div></header>
+<main><label>Human review required · Synthetic inputs</label><h1>One flag sends two calculators<br>in opposite directions.</h1>
+<p>Three pinned source excerpts agree when potassium is excluded. Two support the optional flag. With it enabled, one subtracts the input and the other adds it. Hold changes for review.</p>
+<section><h2>01 &nbsp; Reproduce the difference</h2>
+<p>Fixed synthetic inputs &nbsp; Na 140 · Cl 100 · HCO₃ 24</p>
+<b style="color:#19699c">■ medcalc-core on</b> &nbsp; <em>■ clinical-calculators-br on</em> &nbsp; <b style="color:#596873">■ All three off</b>
+<div class="grid"><article><b>K input 3</b><div class="bar"><span style="width:43.333333333333336%;background:#19699c"></span>13</div><div class="bar"><span style="width:63.333333333333336%;background:#c25a2c"></span>19</div><div class="bar"><span style="width:53.333333333333336%;background:#728290"></span>16</div></article><article><b>K input 4</b><div class="bar"><span style="width:40%;background:#19699c"></span>12</div><div class="bar"><span style="width:66.66666666666667%;background:#c25a2c"></span>20</div><div class="bar"><span style="width:53.333333333333336%;background:#728290"></span>16</div></article><article><b>K input 5</b><div class="bar"><span style="width:36.666666666666664%;background:#19699c"></span>11</div><div class="bar"><span style="width:70%;background:#c25a2c"></span>21</div><div class="bar"><span style="width:53.333333333333336%;background:#728290"></span>16</div></article></div><p>Read the exact functions and compare how they implement the flag. These are software outputs, unsuitable for clinical use.</p><a href="https://github.com/Dukk11/medcalc-core/blob/2a6da771ad750d69ba191c632468f809c4e4520b/src/electrolytes.js#L22">Dukk11/medcalc-core ↗</a> · <a href="https://github.com/Rodrygosl/clinical-calculators-br/blob/81c9670d78172b57fc56003a0708c93ed5878f76/src/index.js#L172">Rodrygosl/clinical-calculators-br ↗</a> · <a href="https://github.com/usmlex/usmle-clinical-reference/blob/f6fad8428178fbfc38fe847511dee9e2fa067ba5/src/calculators.mjs#L56">usmlex/usmle-clinical-reference ↗</a></section>
+<section><h2>02 &nbsp; Can agreement hide a defect?</h2><p>We deliberately mislabelled pounds as kilograms in all three test paths. Two paths share an implementation. These are separate from the open-source comparison.</p>
+<div class="grid"><article><strong>0</strong>disagreements</article><article><strong>18</strong>failed property checks</article><article><strong>0</strong>clean control failures</article></div>
+A vote missed the shared fault. Replaying equivalent inputs in two units exposed it. Counts include repeated checks, not independent defects.</section>
+<section><h2>03 &nbsp; Conversion graph</h2>Seeded test loop &nbsp; kg → g → mcg &nbsp; versus &nbsp; kg → mcg &nbsp; <em>1000× difference</em><p>Inspect all edges before changing a conversion. A loop alone cannot identify which edge is wrong.</p></section>
+<details><summary>Omega step log · UTC</summary><pre>2026-12-23T15:43:18.197Z RUN        1 work item(s)
+2026-12-23T15:43:18.201Z START      input
+2026-12-23T15:43:18.203Z FINISH     input (2 ms)
+2026-12-23T15:43:18.205Z SAVED      next: examine
+2026-12-23T15:43:18.206Z START      examine
+2026-12-23T15:43:18.268Z FINISH     examine (62 ms)
+2026-12-23T15:43:18.271Z SAVED      next: draft
+2026-12-23T15:43:18.272Z START      draft
+2026-12-23T15:43:22.983Z FINISH     draft (4711 ms)
+2026-12-23T15:43:22.985Z SAVED      next: review
+2026-12-23T15:43:22.986Z START      review
+2026-12-23T15:43:23.852Z FINISH     review (866 ms)
+2026-12-23T15:43:23.854Z SAVED      next: revise
+2026-12-23T15:43:23.855Z START      revise
+2026-12-23T15:43:24.203Z FINISH     revise (348 ms)
+2026-12-23T15:43:24.205Z SAVED      next: save
+2026-12-23T15:43:24.206Z START      save
+2026-12-23T15:43:24.209Z FINISH     save (3 ms)
+2026-12-23T15:43:24.211Z SAVED      next: final
+2026-12-23T15:43:24.211Z START      final
+2026-12-23T15:43:24.212Z FINISH     final (1 ms)
+2026-12-23T15:43:24.213Z SAVED      all steps done
+2026-12-23T15:43:24.215Z SAVED      all steps done
+2026-12-23T15:43:24.215Z DONE       shift-2026-12-23T15-43-18-187Z-r0.md
+</pre></details>
+<details><summary>Regression queue · checked against evidence</summary><pre># Second Opinion | Morning report
+
+Synthetic software tests only. No medical use. All findings require human review.
+
+## Verified by code
+
+- Run shift-2026-12-23T15-43-18-187Z-r0 · seed 0 · 12 synthetic cases.
+- Pinned source disputes: 1. See vendor/sources.json. No clinical verdict.
+- Clean control failures: 0
+- Mixed implementations: 1 disagreement group(s), 18 property violations.
+- Conversion loops outside tolerance: 1
+- Shared adapter mutation: 0 disagreements, 18 property violations.
+- Replay with npm run demo -- 0. Full witnesses in sibling JSON.
+
+## Regression queue
+
+Model ordering refused. Evidence order retained
+
+- FLAG — Compare both includePotassium branches against the pinned source contracts. Hold for human review.
+- UNITS — Replay equivalent kg and lb inputs with and without the shared adapter mutation.
+- TOTAL — Check whether the synthetic fixture's repeated outputs sum to its stated total.
+- LOOP — Trace all edges of the inconsistent conversion loop. No single edge is presumed wrong.
+
+No automatic fix or merge. SonarQube Cloud gate unverified.
+</pre></details>
+<details><summary>Replay and inspect evidence</summary><pre>npm run demo -- 0
+{
+  &quot;seed&quot;: 0,
+  &quot;cases&quot;: [
+    {
+      &quot;unit&quot;: &quot;kg&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 5,
+      &quot;caseId&quot;: &quot;kg-0&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;lb&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 11.023113109243878,
+      &quot;caseId&quot;: &quot;lb-0&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;kg&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 10,
+      &quot;caseId&quot;: &quot;kg-1&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;lb&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 22.046226218487757,
+      &quot;caseId&quot;: &quot;lb-1&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;kg&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 11,
+      &quot;caseId&quot;: &quot;kg-2&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;lb&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 24.250848840336534,
+      &quot;caseId&quot;: &quot;lb-2&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;kg&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 25,
+      &quot;caseId&quot;: &quot;kg-3&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;lb&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 55.11556554621939,
+      &quot;caseId&quot;: &quot;lb-3&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;kg&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 2,
+      &quot;caseId&quot;: &quot;kg-4&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;lb&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 4.409245243697551,
+      &quot;caseId&quot;: &quot;lb-4&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;kg&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 1,
+      &quot;caseId&quot;: &quot;kg-5&quot;
+    },
+    {
+      &quot;unit&quot;: &quot;lb&quot;,
+      &quot;mgPerKg&quot;: 10,
+      &quot;perDay&quot;: 4,
+      &quot;maxPerDay&quot;: 400,
+      &quot;weight&quot;: 2.2046226218487757,
+      &quot;caseId&quot;: &quot;lb-5&quot;
+    }
+  ],
+  &quot;normal&quot;: {
+    &quot;disagreements&quot;: [
+      {
+        &quot;kind&quot;: &quot;outlier&quot;,
+        &quot;quantity&quot;: &quot;fixtureOutput&quot;,
+        &quot;majority&quot;: [
+          &quot;north&quot;,
+          &quot;south&quot;
+        ],
+        &quot;outliers&quot;: [
+          &quot;seeded&quot;
+        ],
+        &quot;worst&quot;: {
+          &quot;caseId&quot;: &quot;lb-3&quot;,
+          &quot;values&quot;: {
+            &quot;north&quot;: 100,
+            &quot;seeded&quot;: 551.155655462194,
+            &quot;south&quot;: 100
+          }
+        }
+      }
+    ],
+    &quot;violations&quot;: [
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 110.23113109243879
+      },
+      {
+        &quot;relation&quot;: &quot;doses-add-up-to-day&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-0&quot;,
+        &quot;expected&quot;: 400,
+        &quot;actual&quot;: 440.92452436975515
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 110.23113109243879
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-1&quot;,
+        &quot;expected&quot;: 100,
+        &quot;actual&quot;: 220.46226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;doses-add-up-to-day&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-1&quot;,
+        &quot;expected&quot;: 400,
+        &quot;actual&quot;: 881.8490487395103
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-1&quot;,
+        &quot;expected&quot;: 100,
+        &quot;actual&quot;: 220.46226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;doses-add-up-to-day&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-2&quot;,
+        &quot;expected&quot;: 400,
+        &quot;actual&quot;: 440
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-2&quot;,
+        &quot;expected&quot;: 110,
+        &quot;actual&quot;: 242.50848840336533
+      },
+      {
+        &quot;relation&quot;: &quot;doses-add-up-to-day&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-2&quot;,
+        &quot;expected&quot;: 400,
+        &quot;actual&quot;: 970.0339536134613
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-2&quot;,
+        &quot;expected&quot;: 110,
+        &quot;actual&quot;: 242.50848840336533
+      },
+      {
+        &quot;relation&quot;: &quot;doses-add-up-to-day&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-3&quot;,
+        &quot;expected&quot;: 400,
+        &quot;actual&quot;: 1000
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-3&quot;,
+        &quot;expected&quot;: 250,
+        &quot;actual&quot;: 551.155655462194
+      },
+      {
+        &quot;relation&quot;: &quot;doses-add-up-to-day&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-3&quot;,
+        &quot;expected&quot;: 400,
+        &quot;actual&quot;: 2204.622621848776
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-3&quot;,
+        &quot;expected&quot;: 250,
+        &quot;actual&quot;: 551.155655462194
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;kg-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;seeded&quot;,
+        &quot;caseId&quot;: &quot;lb-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      }
+    ]
+  },
+  &quot;shared&quot;: {
+    &quot;disagreements&quot;: [],
+    &quot;violations&quot;: [
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;alpha&quot;,
+        &quot;caseId&quot;: &quot;kg-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 100
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;alpha&quot;,
+        &quot;caseId&quot;: &quot;lb-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 100
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;alpha&quot;,
+        &quot;caseId&quot;: &quot;kg-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;alpha&quot;,
+        &quot;caseId&quot;: &quot;lb-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;alpha&quot;,
+        &quot;caseId&quot;: &quot;kg-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;alpha&quot;,
+        &quot;caseId&quot;: &quot;lb-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;beta&quot;,
+        &quot;caseId&quot;: &quot;kg-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 100
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;beta&quot;,
+        &quot;caseId&quot;: &quot;lb-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 100
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;beta&quot;,
+        &quot;caseId&quot;: &quot;kg-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;beta&quot;,
+        &quot;caseId&quot;: &quot;lb-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;beta&quot;,
+        &quot;caseId&quot;: &quot;kg-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;beta&quot;,
+        &quot;caseId&quot;: &quot;lb-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;gamma&quot;,
+        &quot;caseId&quot;: &quot;kg-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 100
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;gamma&quot;,
+        &quot;caseId&quot;: &quot;lb-0&quot;,
+        &quot;expected&quot;: 50,
+        &quot;actual&quot;: 100
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;gamma&quot;,
+        &quot;caseId&quot;: &quot;kg-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;gamma&quot;,
+        &quot;caseId&quot;: &quot;lb-4&quot;,
+        &quot;expected&quot;: 20,
+        &quot;actual&quot;: 44.09245243697551
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;gamma&quot;,
+        &quot;caseId&quot;: &quot;kg-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      },
+      {
+        &quot;relation&quot;: &quot;unit-does-not-matter&quot;,
+        &quot;implementation&quot;: &quot;gamma&quot;,
+        &quot;caseId&quot;: &quot;lb-5&quot;,
+        &quot;expected&quot;: 10,
+        &quot;actual&quot;: 22.046226218487757
+      }
+    ]
+  },
+  &quot;clean&quot;: {
+    &quot;disagreements&quot;: [],
+    &quot;violations&quot;: []
+  },
+  &quot;loops&quot;: [
+    {
+      &quot;kind&quot;: &quot;unit-loop&quot;,
+      &quot;ratio&quot;: 999.9999999999998,
+      &quot;edges&quot;: [
+        {
+          &quot;from&quot;: &quot;kg&quot;,
+          &quot;to&quot;: &quot;g&quot;,
+          &quot;factor&quot;: 1000,
+          &quot;source&quot;: &quot;north&quot;
+        },
+        {
+          &quot;from&quot;: &quot;g&quot;,
+          &quot;to&quot;: &quot;mcg&quot;,
+          &quot;factor&quot;: 1000000,
+          &quot;source&quot;: &quot;south&quot;
+        },
+        {
+          &quot;from&quot;: &quot;kg&quot;,
+          &quot;to&quot;: &quot;mcg&quot;,
+          &quot;factor&quot;: 1000000,
+          &quot;source&quot;: &quot;seeded&quot;
+        }
+      ]
+    }
+  ],
+  &quot;pinned&quot;: {
+    &quot;rows&quot;: [
+      {
+        &quot;inputs&quot;: {
+          &quot;sodium&quot;: 140,
+          &quot;chloride&quot;: 100,
+          &quot;bicarbonate&quot;: 24,
+          &quot;potassium&quot;: 3
+        },
+        &quot;excluded&quot;: [
+          16,
+          16,
+          16
+        ],
+        &quot;included&quot;: [
+          13,
+          19
+        ]
+      },
+      {
+        &quot;inputs&quot;: {
+          &quot;sodium&quot;: 140,
+          &quot;chloride&quot;: 100,
+          &quot;bicarbonate&quot;: 24,
+          &quot;potassium&quot;: 4
+        },
+        &quot;excluded&quot;: [
+          16,
+          16,
+          16
+        ],
+        &quot;included&quot;: [
+          12,
+          20
+        ]
+      },
+      {
+        &quot;inputs&quot;: {
+          &quot;sodium&quot;: 140,
+          &quot;chloride&quot;: 100,
+          &quot;bicarbonate&quot;: 24,
+          &quot;potassium&quot;: 5
+        },
+        &quot;excluded&quot;: [
+          16,
+          16,
+          16
+        ],
+        &quot;included&quot;: [
+          11,
+          21
+        ]
+      }
+    ],
+    &quot;findings&quot;: [
+      {
+        &quot;kind&quot;: &quot;dispute&quot;,
+        &quot;quantity&quot;: &quot;anion gap, potassium included&quot;,
+        &quot;majority&quot;: [],
+        &quot;outliers&quot;: [],
+        &quot;worst&quot;: {
+          &quot;caseId&quot;: &quot;K-5&quot;,
+          &quot;values&quot;: {
+            &quot;clinical-calculators-br&quot;: 21,
+            &quot;medcalc-core&quot;: 11
+          }
+        }
+      }
+    ],
+    &quot;names&quot;: [
+      &quot;medcalc-core&quot;,
+      &quot;clinical-calculators-br&quot;,
+      &quot;usmle-clinical-reference&quot;
+    ]
+  }
+}</pre></details>
+<footer>Local prototype · No automatic changes · SonarQube Cloud unverified · No patient data</footer></main></html>

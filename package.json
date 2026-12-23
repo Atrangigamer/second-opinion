@@ -1,0 +1,35 @@
+{
+  "name": "second-opinion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checkpointed calculator regression crew",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/index.js run",
+    "tick": "node src/index.js tick",
+    "fresh": "node src/index.js run --fresh",
+    "lint": "eslint . --max-warnings 0",
+    "test": "node --test test/*.test.js acceptance/*.test.js",
+    "coverage": "node scripts/coverage.js",
+    "check": "npm run lint && npm run coverage",
+    "demo": "node src/demo.js",
+    "shift": "node scripts/shift.js",
+    "kill-test": "node --test test/recovery.test.js",
+    "report": "node scripts/report.js",
+    "interrupt": "node scripts/interrupt.js"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "globals": "^17.15.1"
+  }
+}

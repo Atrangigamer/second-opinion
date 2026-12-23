@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+.scannerwork/
+.env
+state/
+runs/
+output/
+inbox/*
+!inbox/example.md
+
+HANDOFF.md
