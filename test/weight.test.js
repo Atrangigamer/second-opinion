@@ -15,7 +15,7 @@ test("the weight libraries agree with the formula where it is defined and split 
   }
 });
 
-test("different seeds change every pinned input, and seed 0 still matches the saved evidence", () => {
+test("another seed varies the pinned inputs, and seed 0 still matches the saved evidence", () => {
   const of = (seed) => probe(seed).rows[0].inputs;
   assert.deepEqual(of(0), { sodium: 140, chloride: 100, bicarbonate: 24, potassium: 3 });
   for (const name of ["sodium", "chloride", "bicarbonate"]) assert.notEqual(of(1)[name], of(0)[name]);

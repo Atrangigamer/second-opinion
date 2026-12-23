@@ -23,3 +23,14 @@ test("the morning report separates new findings from old ones and checks the for
   assert.match(second, /^- New this run: 0\. Seen before: 2\.$/m);
   assert.equal(await save("r1", 1), second); // a repeat after a crash writes the same report
 });
+
+test("a run saved before the weight comparison existed still gets its report", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "old-run-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const config = { outputDir: dir, stateDir: join(dir, "state") };
+  const publish = createTools(config).find((tool) => tool.name === "publish_local");
+  const { weight, ...packet } = audit(0);
+  assert.equal(weight.findings.length, 1);
+  await publish.execute({ runId: "old", packet, digest: "FLAG UNITS TOTAL LOOP", review: "", verification: "" }, {});
+  assert.match(readFileSync(join(dir, "old.md"), "utf8"), /^- New this run: 1\. Seen before: 0\.$/m);
+});

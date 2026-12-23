@@ -5,12 +5,13 @@ import { createModel } from "./model.js";
 import { clearCheckpoint, loadUnfinished, saveCheckpoint, takeLock } from "./progress.js";
 import { createRunLog, logEvent } from "./run-log.js";
 
+const crewOf = (config) => config.crew ?? (config.audit ? auditCrew : notes);
 const newRunId = () => new Date().toISOString().replaceAll(/[:.]/g, "-"); // no colons: Windows file names
 
 function createRunner(config, model, log) {
-  const {createTools, createAgents} = config.audit ? auditCrew : notes;
+  const {createTools, createAgents} = crewOf(config);
   const tools = new ToolRegistry();
-  for (const definition of createTools(config)) tools.register(definition);
+  for (const definition of createTools(config, log)) tools.register(definition);
   const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) });
   return new AgentWorkflowRunner({
     runtime,
@@ -23,19 +24,21 @@ function createRunner(config, model, log) {
   });
 }
 
+const workFor = (config) => (config.audit ? ["fixture audit"] : crewOf(config).findWork(config));
+
 async function runLocked(config, { fresh, echo }) {
   if (fresh) clearCheckpoint(config.stateDir);
   const checkpoint = loadUnfinished(config.stateDir);
-  const input = checkpoint?.state.input ?? { runId: config.runId ?? newRunId(), work: config.audit ? ["fixture audit"] : notes.findWork(config), seed: config.seed ?? 0 };
+  const input = checkpoint?.state.input ?? { runId: config.runId ?? newRunId(), work: workFor(config), seed: config.seed ?? 0 };
   const log = createRunLog(config.runsDir, input.runId, { echo });
   if (input.work.length === 0) {
-    log.write("IDLE", "no new or changed notes");
+    log.write("IDLE", "nothing new to do");
     return { status: "idle", logFile: log.file };
   }
 
   const model = createModel(config);
   const runner = createRunner(config, model, log);
-  const workflow = (config.audit ? auditCrew : notes).createWorkflow(model.id, config.verified);
+  const workflow = crewOf(config).createWorkflow(model.id, config.verified);
   log.write(checkpoint ? "RESUME" : "RUN", checkpoint ? `finished before: ${checkpoint.completedNodeIds.join(", ")}` : `${input.work.length} work item(s)`);
   const result = checkpoint ? await runner.resume(workflow, { input }, { checkpoint }) : await runner.run(workflow, { input });
 

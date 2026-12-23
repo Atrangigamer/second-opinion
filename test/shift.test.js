@@ -14,9 +14,11 @@ test("shift preserves deadline and recovers committed reports across a crash", a
   let time = Date.now();
   const deadline = time + 180000;
   const rounds = [];
+  const ledgers = new Set();
   const options = { hours:0.05, interval:1, now:()=>time, pause:ms=>{time+=ms;},
     work: c => {
       rounds.push(c.seed);
+      ledgers.add(c.findingsFile);
       writeFileSync(join(cfg.outputDir,c.runId+".md"),"test");
       if (c.seed === 0) throw new Error("interrupted");
       return {status:"succeeded"};
@@ -28,5 +30,6 @@ test("shift preserves deadline and recovers committed reports across a crash", a
   assert.deepEqual(history.match(/BEGIN|STOPPED|RESUME|SAVED|END/g), ["BEGIN","STOPPED","RESUME","SAVED","SAVED","SAVED","END"]);
   assert.equal(result.end,deadline);
   assert.deepEqual(rounds,[0,1,2]);
+  assert.deepEqual([...ledgers],[join(cfg.stateDir,"overnight","findings.json")]);
 });
 

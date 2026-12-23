@@ -2,7 +2,7 @@ import { anionGap as first, idealBodyWeightDevine as firstWeight } from "./lib0.
 import { anionGap as second, idealBodyWeightDevine as secondWeight } from "./lib1.js";
 import { computeAnionGap as third } from "./lib2.js";
 const seed = Number(process.argv[2]);
-// Seed 0 keeps the inputs of the checked-in evidence. Other seeds change every input.
+// Seed 0 keeps the inputs of the checked-in evidence. Other seeds vary the inputs, repeating every 140.
 const sodium = 140 + seed % 7, chloride = 100 + seed * 2 % 5, bicarbonate = 24 - seed % 4;
 const gap = [3, 4, 5].map(potassium => {
   const plain = { sodium, chloride, bicarbonate, potassium };
