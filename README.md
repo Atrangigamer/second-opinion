@@ -37,3 +37,6 @@ Adapted from user-provided omega-agent-team and second-opinion-kit, including MI
 Tirion 0.6.0.998 with local Ollama drafted the rounding test. Codex corrected its observation schema and assertions. Codex was the primary implementation tool.
 
 The shift command appends progress to HANDOFF.md. Tirion drafted src/handoff.js and test/flag.test.js. Codex reviewed, refactored, integrated and tested the drafts. While a shift is active, leave the checkout and its local state in place.
+
+## Analysis and reproducibility
+[SonarQube Cloud](https://sonarcloud.io/project/overview?id=Atrangigamer_second-opinion) tracks the public main branch automatically. GitHub Actions runs the test suite and measures local coverage separately. One standalone example is checked in. All completed sample runs retain their raw JSON, Markdown and logs. To regenerate a specific HTML sample, set OUTPUT_DIR and RUNS_DIR to evidence and run npm run report -- followed by the JSON filename. Use a filename from the selected directory, without path components.

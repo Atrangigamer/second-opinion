@@ -1,3 +1,9 @@
+function compareNames(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
 function gap(a, b, tolerance) {
   if (a.value === b.value) return 0;
   if (![a.value, b.value].every(Number.isFinite)) return Infinity;
@@ -22,7 +28,7 @@ function tableFor(rows) {
 function pairs(table, tolerance) {
   const matches = new Map(), differences = [];
   for (const [caseId, row] of table) {
-    const keys = [...row.keys()].sort();
+    const keys = [...row.keys()].sort(compareNames);
     for (const [i, a] of keys.entries()) {
       for (const b of keys.slice(i + 1)) {
         const delta = gap(row.get(a), row.get(b), tolerance);
@@ -39,19 +45,20 @@ function inspect(quantity, rows, tolerance) {
   const table = tableFor(rows);
   const { matches, differences } = pairs(table, tolerance);
   if (!differences.length) return [];
-  const names = [...new Set(rows.map(r => r.implementation))].sort();
-  const group = a => names.filter(b => a === b || matches.get(JSON.stringify([a,b].sort())));
+  const names = [...new Set(rows.map(r => r.implementation))].sort(compareNames);
+  const group = a => names.filter(b => a === b || matches.get(JSON.stringify([a,b].sort(compareNames))));
   // Every member of an isolated complete component has the same closed neighbourhood.
   const majority = names.map(group).find(g => g.length > names.length / 2 &&
     g.every(a => JSON.stringify(group(a)) === JSON.stringify(g))) ?? [];
   const crossing = differences.filter(d => majority.includes(d.a) !== majority.includes(d.b));
   const outliers = names.filter(n => !majority.includes(n) && crossing.some(d => d.a === n || d.b === n));
   const candidates = crossing.length ? crossing : differences;
-  const { caseId } = candidates.reduce((x,y) => y.delta > x.delta ? y : x);
-  const values = Object.fromEntries([...table.get(caseId)].sort(([a],[b]) => a.localeCompare(b)).map(([n,r]) => [n,r.value]));
+  const { caseId } = candidates.reduce((x,y) => y.delta > x.delta ? y : x, candidates[0]);
+  const values = Object.fromEntries([...table.get(caseId)].sort(([a],[b]) => compareNames(a,b)).map(([n,r]) => [n,r.value]));
   return [{ kind: majority.length ? "outlier" : "dispute", quantity, majority, outliers, worst: { caseId, values } }];
 }
 
 export function findDisagreements(observations, { tolerance = 0.005 } = {}) {
   return [...Map.groupBy(observations, r => r.quantity)].flatMap(([q, rows]) => inspect(q, rows, tolerance));
 }
+
