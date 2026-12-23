@@ -40,14 +40,14 @@ Skip the pull if installed. Start Ollama if needed. The demo and automated tests
 ## Sources
 Adapted from user-provided omega-agent-team and second-opinion-kit, including MIT fixtures and acceptance tests. Local model qwen2.5-coder:7b. Omega packages are from @future-agi only. Memory is installed but the recovery mechanism uses disk checkpoints. [Cookbook 39](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow) informed checkpointing. [Cookbook 41](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent) inspired due-slot handling, implemented here with local JSON instead of a remote task service. See vendor/LICENSE-* for third-party notices.
 
-Tirion 0.6.0.998 with a local Ollama model drafted test/rounding.test.js, test/flag.test.js, src/handoff.js, a string comparator and the retry helper in src/recover.js. The drafts were reviewed before use.
+Tirion 0.6.0.998 with a local Ollama model drafted test/rounding.test.js, test/flag.test.js, src/handoff.js, a string comparator and the retry helper in src/recover.js. The drafts were reviewed before use. It also wrote src/findings-label.js and src/format-duration.js through the change lane described below, and nobody edited those.
 
 AI tools used besides Tirion: Codex (main coding tool) and Claude (starter kit, findings ledger, formula checks, ideal-weight and surface-area comparisons, issue drafts, morning page, change lane and demo video).
 
 The shift command appends progress to HANDOFF.md. While a shift is active, leave the checkout and its local state in place.
 
 ## Analysis and reproducibility
-[SonarQube Cloud](https://sonarcloud.io/project/overview?id=Atrangigamer_second-opinion) tracks the public main branch automatically. GitHub Actions runs the test suite and measures local coverage separately. One standalone example is checked in. evidence/morning-shift-2026-12-23.html is the page for a real shift that was still unfinished when it was made. Its log is in runs/. Two sample runs keep their JSON, Markdown and logs. A third, short run keeps its logs only. To regenerate a specific HTML sample, set OUTPUT_DIR and RUNS_DIR to evidence and run npm run report -- followed by the JSON filename. Use a filename from the selected directory, without path components.
+[SonarQube Cloud](https://sonarcloud.io/project/overview?id=Atrangigamer_second-opinion) tracks the public main branch automatically. GitHub Actions runs the test suite and measures local coverage separately. One standalone example is checked in. evidence/morning-shift-2026-12-23.html is the page for a real shift that was still unfinished when it was made. The log in runs/ is a newer copy of the same shift, which was still running and had not reached 6 hours when it was copied. Two sample runs keep their JSON, Markdown and logs. A third, short run keeps its logs only. To regenerate a specific HTML sample, set OUTPUT_DIR and RUNS_DIR to evidence and run npm run report -- followed by the JSON filename. Use a filename from the selected directory, without path components.
 
 ## Optional Omega → SonarQube Cloud → Tirion review
 
@@ -60,6 +60,8 @@ The Omega verify step reads the latest default-branch Sonar analysis, requires a
 In this version, failed shift rounds retry from the saved checkpoint after 15, 30 and 60 seconds if the original deadline permits. Busy locks and thrown errors are not retried. Never modify a running checkout to install this update. The ordinary shift stays local and does not require Tirion or Sonar credentials.
 
 ## Change lane: Tirion writes, SonarQube decides
+**It has run for real.** On 23 December 2026, on Windows, Tirion wrote two modules with a local model. Each one reached main only after SonarQube Cloud and the tests passed on that exact commit: [#4](https://github.com/Atrangigamer/second-opinion/pull/4) and [#5](https://github.com/Atrangigamer/second-opinion/pull/5).
+
 npm run change makes one small code change without a person editing it. It is a separate Omega workflow and is separate from the earlier code in this repository, which Tirion did not mainly write.
 
 1. The lane reads the SonarQube gate for the published main commit and stops if it did not pass.
