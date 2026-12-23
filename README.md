@@ -40,7 +40,7 @@ Skip the pull if installed. Start Ollama if needed. The demo and automated tests
 ## Sources
 Adapted from user-provided omega-agent-team and second-opinion-kit, including MIT fixtures and acceptance tests. Local model qwen2.5-coder:7b. Omega packages are from @future-agi only. Memory is installed but the recovery mechanism uses disk checkpoints. [Cookbook 39](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow) informed checkpointing. [Cookbook 41](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent) inspired due-slot handling, implemented here with local JSON instead of a remote task service. See vendor/LICENSE-* for third-party notices.
 
-Tirion 0.6.0.998 with a local Ollama model drafted test/rounding.test.js, test/flag.test.js, src/handoff.js, a string comparator and the retry helper in src/recover.js. The drafts were reviewed before use. It also wrote src/findings-label.js and src/format-duration.js through the change lane described below, and nobody edited those.
+Tirion 0.6.0.998 with a local Ollama model drafted test/rounding.test.js, test/flag.test.js, src/handoff.js, a string comparator and the retry helper in src/recover.js. The drafts were reviewed before use. It also wrote src/findings-label.js, src/format-duration.js, src/short-commit.js and src/agreement-label.js through the change lane described below, and nobody edited those.
 
 AI tools used besides Tirion: Codex (main coding tool) and Claude (starter kit, findings ledger, formula checks, ideal-weight and surface-area comparisons, issue drafts, morning page, change lane and demo video).
 
@@ -60,7 +60,7 @@ The Omega verify step reads the latest default-branch Sonar analysis, requires a
 In this version, failed shift rounds retry from the saved checkpoint after 15, 30 and 60 seconds if the original deadline permits. Busy locks and thrown errors are not retried. Never modify a running checkout to install this update. The ordinary shift stays local and does not require Tirion or Sonar credentials.
 
 ## Change lane: Tirion writes, SonarQube decides
-**It has run for real.** On 23 December 2026, on Windows, Tirion wrote two modules with a local model. Each one reached main only after SonarQube Cloud and the tests passed on that exact commit: [#4](https://github.com/Atrangigamer/second-opinion/pull/4) and [#5](https://github.com/Atrangigamer/second-opinion/pull/5).
+**It has run for real.** On 23 December 2026, on Windows, Tirion wrote four small modules with a local model. Each one reached main only after SonarQube Cloud and the tests passed on that exact commit: [#4](https://github.com/Atrangigamer/second-opinion/pull/4), [#5](https://github.com/Atrangigamer/second-opinion/pull/5), [#7](https://github.com/Atrangigamer/second-opinion/pull/7) and [#8](https://github.com/Atrangigamer/second-opinion/pull/8). On a fifth task, backlog/clock-time, it failed the test three times, so the lane stopped and main did not change.
 
 npm run change makes one small code change without a person editing it. It is a separate Omega workflow and is separate from the earlier code in this repository, which Tirion did not mainly write.
 
