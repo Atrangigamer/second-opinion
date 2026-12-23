@@ -1,0 +1,6 @@
+{
+  "id": "findings-label",
+  "file": "findings-label.js",
+  "name": "findingsLabel",
+  "spec": "findingsLabel(count) describes how many new findings a report has. For 0 return 'No new findings'. For 1 return '1 new finding'. For a larger whole number return for example '7 new findings'. If Number.isInteger(count) is false or count is below 0, throw new RangeError('count must be a whole number, 0 or more')."
+}

@@ -26,3 +26,23 @@ export function anionGap({ sodiumMeqL, chlorideMeqL, bicarbonateMeqL, potassiumM
   }
   return cations - (chlorideMeqL + bicarbonateMeqL);
 }
+
+function normalizeSex(sex) {
+  if (typeof sex !== "string") {
+    throw new TypeError(`sex must be "female" or "male", received: ${String(sex)}`);
+  }
+  const s = sex.trim().toLowerCase();
+  if (s === "female" || s === "f") return "female";
+  if (s === "male" || s === "m") return "male";
+  throw new RangeError(`sex must be "female" or "male", received: ${sex}`);
+}
+
+export function idealBodyWeightDevine({ heightCm, sex }) {
+  requirePositive("heightCm", heightCm);
+  if (heightCm < 100 || heightCm > 250) {
+    throw new RangeError(`heightCm looks implausible for Devine IBW, received: ${heightCm}`);
+  }
+  const s = normalizeSex(sex);
+  const inchesOverFiveFeet = heightCm / 2.54 - 60;
+  return (s === "female" ? 45.5 : 50) + 2.3 * inchesOverFiveFeet;
+}

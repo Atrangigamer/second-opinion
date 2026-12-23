@@ -1,0 +1,6 @@
+{
+  "id": "format-duration",
+  "file": "format-duration.js",
+  "name": "formatDuration",
+  "spec": "formatDuration(ms) turns a whole number of milliseconds into short text. Round down, never up. Under one minute return seconds, such as '45 s'. Under one hour return minutes, such as '5 min'. From one hour return hours and minutes, such as '2 h 5 min', and keep '1 h 0 min'. If ms is negative or is not a finite number, throw new RangeError('ms must be 0 or more')."
+}

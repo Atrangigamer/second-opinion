@@ -1,9 +1,9 @@
 import { execFileSync } from "node:child_process";
 
 export const project = "Atrangigamer_second-opinion";
+export const gitExecutable = process.platform === "win32" ? "C:/Program Files/Git/cmd/git.exe" : "/usr/bin/git";
 export function checkout() {
-  const executable = process.platform === "win32" ? "C:/Program Files/Git/cmd/git.exe" : "/usr/bin/git";
-  const git = (...args) => execFileSync(executable, args, { encoding:"utf8", timeout:5000, windowsHide:true }).trim();
+  const git = (...args) => execFileSync(gitExecutable, args, { encoding:"utf8", timeout:5000, windowsHide:true }).trim();
   return { revision:git("rev-parse","HEAD"), dirty:!!git("status","--porcelain","--untracked-files=normal") };
 }
 

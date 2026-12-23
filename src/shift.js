@@ -20,7 +20,7 @@ async function runRound(config, s, folder, work, log, timing) {
   const dest = join(config.outputDir, id + ".md");
   log.write("ROUND", id);
   if (!existsSync(dest)) {
-    const run = () => work({ ...config, audit: true, runId: id, seed: s.round, stateDir: join(folder, id) });
+    const run = () => work({ ...config, audit: true, runId: id, seed: s.round, stateDir: join(folder, id), findingsFile: join(folder, "findings.json") });
     const result = await recoverRound({run, log, deadline:s.end, ...timing});
     if (result.status !== "succeeded") throw new Error("Shift interrupted. Resume with npm run shift");
   } else log.write("RECOVER", "report already committed");
